@@ -29,7 +29,7 @@ A server is now running on port 3000.  However, since you haven't yet defined an
 Hit `Ctrl+C` at any time to stop the server.
 
 ### Defining configuration
-The first the we want to do is create a config file.  From the config, we can control things like which port the app runs on, or which middleware to load.
+The first thing we want to do is create a config file.  From the config, we can control things like which port the app runs on, or which middleware to load.
 
 Let's create some config and change the port from the default of 3000 to 8080.
 ```
