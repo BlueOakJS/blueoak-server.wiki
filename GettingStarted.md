@@ -1,7 +1,13 @@
-## Getting Started
 
 ### Installing
-Once you have Node and NPM installed, the easiest way to get started with BlueOak Server is to install it globally through NPM.
+Once you have Node and NPM installed, first create a directory for your application.
+
+```
+$ mkdir myapp
+$ cd myapp
+```
+
+The easiest way to get started with BlueOak Server is to install it globally through NPM.
 
 `$ npm install -g blueoak-server`
 
