@@ -11,6 +11,7 @@
   - [Monitor](Services#monitor)
 - [Handlers](Handlers)
 - [Middleware](Middleware)
+- [Writing Tests](Tests)
 
 [Project Structure](Project Structure)
 
