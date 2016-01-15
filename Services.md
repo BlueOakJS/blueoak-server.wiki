@@ -357,4 +357,4 @@ app.get('/hello', monitor.express('myPrefix'), function(req, res) {
 ```
 
 ### Express JS
-In addition to the express function, there's also a [middleware](Middleware#monitoring) service for enabling monitoring on all routes.
+In addition to the express function, there's also a [middleware service](Middleware#monitor) for enabling monitoring on all routes.
