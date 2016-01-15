@@ -9,6 +9,7 @@
   - [Logger](Services#logger)
   - [Cache](Services#cache)
   - [Monitor](Services#monitor)
+- [Handlers](Handlers)
 - [Middleware](Middleware)
 
 [Project Structure](Project Structure)
