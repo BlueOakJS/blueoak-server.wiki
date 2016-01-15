@@ -8,7 +8,7 @@
   - [Config](Services#config)
   - [Logger](Services#logger)
   - Cache
-  - Monitor
+  - [Monitor](Services#monitor)
 
 [Project Structure](Project Structure)
 
