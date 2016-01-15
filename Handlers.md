@@ -14,7 +14,7 @@ function(app, callback) {
 Below is an example handler module that registers endpoints on the Express app.
 
  ```js
- module.exports.init = function(app) {
+ exports.init = function(app) {
 
      app.get('/foo', function(req, res) {
          res.status(200).send('Default Endpoint');
