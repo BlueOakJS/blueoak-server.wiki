@@ -68,3 +68,23 @@ exports.init = function(logger, callback) {
 
 ## Dependencies
 Server startup uses dependencies to determine the order to initialize services.  As long as no cycles exist within the dependencies, the server will only initialize a service only after all its dependencies have also been initialized.
+
+## Accessing services inside of modules
+Suppose you have an ordinary module that's loaded via `require`, and you need to be able to access a service like the logger.
+You won't be able to use the dependency-injection mechanism because there's no `init` method.
+
+Instead you can use the global `services` object to get the logger.
+
+```js
+    var logger = services.get('logger');
+```
+
+However, this can be tricky because a required module will likely be loaded before all the services have initialized.
+To better handle that case, a callback can be specified to make the call asynchronous.
+The callback won't be called until after the specified module has been initialized.
+
+```js
+    services.get('logger', function(logger) {
+        logger.info('It worked!');
+    });
+```
