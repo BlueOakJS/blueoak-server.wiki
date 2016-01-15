@@ -10,6 +10,6 @@ Welcome to the blueoak-server wiki!
 
 ### Provided Services
 * [Config](Config Service)
-* Logger
+* [Logger](Logging Service)
 * Cache
 * Monitor
