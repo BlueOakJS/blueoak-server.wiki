@@ -5,16 +5,19 @@ Additionally, services make use of dependency injection, making code easier to t
 ## Defining Services
 Services are placed in the _services_ directory of your application.  The name of the JS file containing the service determines the service's name.
 
-At a minimum, a service must export an _init_ method.
+At a minimum, a service must export an _init_ method. Any other functions exported by a service are available to be invoked after startup.
 
 ```js
 exports.init = function() {
+
+}
+
+exports.doSomething = function() {
+
 }
 ```
 
 The init method is called when the server starts up.
-
-Any other functions exported by a service are available to be invoked after the startup.
 
 To access other services, rather than having to require them, they're injected as parameters to the init function.  Dependency injection relies on the variable name to load the correct service.  For example, if you want to use the logger service to log that the service is starting up, add a _logger_ parameter to the init function.
 
