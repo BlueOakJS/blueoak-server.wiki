@@ -4,7 +4,7 @@
 - [table of contents](#table-of-contents)
 - [Getting started with BlueOak Server](Getting Started)
 - [Services](Services)
-  - [Creating your own service](Services#creating)
+  - [Creating service](Services#creating services)
   - [Config](Services#config)
   - [Logger](Services#logger)
   - [Cache](Services#cache)
