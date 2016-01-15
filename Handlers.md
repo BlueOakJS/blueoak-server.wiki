@@ -44,6 +44,9 @@ This is a method-specific field.  It can either be a single string, or an array 
 By default it will look for the callback function in the default handler for the given endpoint.  If, however, you wish to load a callback from a different handler, specify the callbacks using the form
 handler.function.  For example, using "foo.bar" would register the *bar* function from handlers/foo.js.
 
+### File uploads
+TODO
+
 ### Limitations
 
 #### Form parameters
