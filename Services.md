@@ -23,9 +23,9 @@ exports.init = function(logger) {
 ```
 
 ### Asynchronous Startup
-Suppose your service needs to perform an asynchronous task during startup.  If the last parameter of the _init_ function is named _callback_, startup will be asynchronous.  If any error occurs, the error can be passed to the callback and to be logged appropriately.
+Suppose your service needs to perform an asynchronous task during startup.  If the last parameter of the _init_ function is named _callback_, startup will be asynchronous.  Any error that occurs during initialization can be passed to the callback to be logged appropriately.
 
-Keep in mind that if the callback is never called, the server won't start.  Fortunately, errors will be logged if the service takes too long.
+Keep in mind that if the callback is never called, the server won't finish starting.
 
 Example of an asynchronous service.
 ```js
@@ -43,3 +43,5 @@ exports.init = function(logger, callback) {
 }
 ```
 
+## Dependencies
+Server startup uses dependencies to determine the order to initialize services.  As long as no cycles exist within the dependencies, the server will only initialize a service only after all its dependencies have also been initialized.
