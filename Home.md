@@ -7,7 +7,7 @@
   - [Creating your own service](Services#creating)
   - [Config](Services#config)
   - [Logger](Services#logger)
-  - Cache
+  - [Cache](Services#cache)
   - [Monitor](Services#monitor)
 
 [Project Structure](Project Structure)
