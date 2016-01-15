@@ -1,6 +1,32 @@
+Handlers are a special type of service used for implementing Express routes.  They're are automatically loaded from the *handlers* directory of the application during server startup.
+
+Handlers can either use the Express app directory in order to set up routes, or they can be configured through Swagger.
+
+Like a service, a handler is a module with an init method.  Other services are dependency-injected as parameters of the `init` function, including the express app via the `app` parameter.  An optional callback can be used for asynchronous initialization. 
+
+```js
+function(app, callback) {
+    ...
+}
+```
+
+### Express-based routes
+Below is an example handler module that registers endpoints on the Express app.
+
+ ```js
+ module.exports.init = function(app) {
+
+     app.get('/foo', function(req, res) {
+         res.status(200).send('Default Endpoint');
+     });
+
+ };
+
+ ```
+
 ## Swagger
 Swagger is a tool used to describe and document RESTful APIs.
-Within BlueOak Server, Swagger can be used to automatically configure Express routes so that it's no necessary to configure route paths within handler code.
+Within BlueOak Server, Swagger can be used to automatically configure Express routes so that it's not necessary to configure route paths within handler code.
 
 Additionally, Swagger can enable validation of request payloads and reduce the amount of code needed.
 
