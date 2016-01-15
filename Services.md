@@ -2,7 +2,7 @@ A service is a module that can be made available to handlers and other services 
 
 Additionally, services make use of dependency injection, making code easier to test.
 
-## Creating
+## Creating Services
 Services are placed in the _services_ directory of your application.  The name of the JS file containing the service determines the service's name.
 
 At a minimum, a service must export an _init_ method. Any other functions exported by a service are available to be invoked after startup.
