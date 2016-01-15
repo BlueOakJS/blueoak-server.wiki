@@ -89,6 +89,8 @@ The callback won't be called until after the specified module has been initializ
     });
 ```
 
+# Built-in Services
+
 ## Config
 
 Configuration is stored in JSON files within the *config* directory of the application.
