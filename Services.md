@@ -358,3 +358,30 @@ app.get('/hello', monitor.express('myPrefix'), function(req, res) {
 
 ### Express JS
 In addition to the express function, there's also a [middleware service](Middleware#monitor) for enabling monitoring on all routes.
+
+# Cache
+
+The cache service provides a key-value store backed by either [node-cache](https://github.com/tcs-de/nodecache) or [Redis](http://redis.io/).
+
+The interface is the same regardless of which backing store is used.  It's therefore simple to switch between them simply by modifying config.
+
+## API
+
+### cache.set(key, val, [ttl], [callback)
+Put a value in the cache.
+
+```js
+cache.set('my.key', {foo: 'bar'});
+
+```
+The value can be any JS object, even null or JSON.
+The optional _ttl_ (time to live) is a value in seconds.
+
+### cache.get(key, callback)
+Retrieve a value from the cache.  If the key does not exist in the cache, `undefined` is returned.
+
+```js
+cache.get('my.key', function(err, value) {
+  ...
+});
+```
