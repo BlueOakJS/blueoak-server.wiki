@@ -6,7 +6,7 @@ For example, a config file named *production.json* will be merged in as long as 
 See the [node-config](https://github.com/lorenwest/node-config/wiki/Configuration-Files) docs for more detailed information.
 
 ### Service Config
-Typically each service has its own top-level field in the config, e.g. *logger* for the logger service and *express* for the express service.
+Most services have a top-level field in the config, e.g. *logger* for the logger service and *express* for the express service.
 
 Each field can contain either an array or object.
 
@@ -53,9 +53,9 @@ The format for encrypted values is `{cipher}value=`, e.g. `{aes-256-cbc}cf3d490f
 }
 ```
 #### Generating Encrypted Config
-A tool is provided, sprout-server/bin/encrypt.js, for encrypting values.
+A tool is provided, blueoak-server/bin/encrypt.js, for encrypting values.
 
-Typical usage is `encrypt.js -c <cipher> <key> <data>`.  The default cipher is aes-256-cbc.
+Usage is `encrypt.js -c <cipher> <key> <data>`.  The default cipher is aes-256-cbc.
 
 #### Bypassing the password prompt
 The key can either be specified as an environment variable, `decryptionKey`, or included in the security section of the config file.
