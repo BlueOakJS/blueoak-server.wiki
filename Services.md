@@ -66,10 +66,10 @@ exports.init = function(logger, callback) {
 }
 ```
 
-## Dependencies
+### Dependencies
 Server startup uses dependencies to determine the order to initialize services.  As long as no cycles exist within the dependencies, the server will only initialize a service only after all its dependencies have also been initialized.
 
-## Accessing services inside of modules
+### Accessing services inside of modules
 Suppose you have an ordinary module that's loaded via `require`, and you need to be able to access a service like the logger.
 You won't be able to use the dependency-injection mechanism because there's no `init` method.
 
@@ -89,7 +89,7 @@ The callback won't be called until after the specified module has been initializ
     });
 ```
 
-# Config
+## Config
 
 Configuration is stored in JSON files within the *config* directory of the application.
 The config service is based off of the [node-config](https://github.com/lorenwest/node-config) project. Comments are allowed in the JSON files.
@@ -191,7 +191,7 @@ In the above case, the final config for service1 will be
 }
 ```
 
-# Logger
+## Logger
 The logging service uses [winston](https://github.com/winstonjs/winston).
 Out of the box log levels debug, verbose, info, warn, and error are enabled.
 
@@ -279,7 +279,7 @@ module.exports.init = function(logger) {
 }
 ```
 
-# Monitor
+## Monitor
 
 The monitor service is a client for communicating with the [StatsD](https://github.com/etsy/statsd/) daemon.
 StatsD can then integrate with many back-end monitoring services, such as Librato, Datadog, or Graphite.
@@ -359,7 +359,7 @@ app.get('/hello', monitor.express('myPrefix'), function(req, res) {
 ### Express JS
 In addition to the express function, there's also a [middleware service](Middleware#monitor) for enabling monitoring on all routes.
 
-# Cache
+## Cache
 
 The cache service provides a key-value store backed by either [node-cache](https://github.com/tcs-de/nodecache) or [Redis](http://redis.io/).
 
