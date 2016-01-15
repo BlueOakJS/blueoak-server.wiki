@@ -9,7 +9,7 @@ Welcome to the blueoak-server wiki!
 [Creating your own service](Services)
 
 ### Provided Services
-* Config
+* [Config](Config Service)
 * Logger
 * Cache
 * Monitor
