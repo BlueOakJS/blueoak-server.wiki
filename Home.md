@@ -1,15 +1,17 @@
-Welcome to the blueoak-server wiki!
+# table of contents
 
-[Getting started with BlueOak Server](Getting Started)
+- [introduction](#introduction)
+- [table of contents](#table-of-contents)
+- [Getting started with BlueOak Server](Getting Started)
+- [Services](Services)
+  - [Creating your own service](Services#creating)
+  - [Config](Services#config)
+  - [Logger](Services#logger)
+  - Cache
+  - Monitor
 
 [Project Structure](Project Structure)
 
-## Services
-
-[Creating your own service](Services)
 
 ### Provided Services
-* [Config](Config Service)
-* [Logger](Logging Service)
-* Cache
-* Monitor
+
