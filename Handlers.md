@@ -10,7 +10,7 @@ function(app, callback) {
 }
 ```
 
-## Express routes
+## Express
 Below is an example handler module that registers endpoints on the Express app.
 
  ```js
