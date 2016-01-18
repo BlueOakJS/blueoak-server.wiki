@@ -1,3 +1,5 @@
+### Prerequisites
+Node.js v4 or v5 is recommended.  Consider using a tool like [nvm](https://github.com/creationix/nvm) to install and manage Node installations.
 
 ### Installing
 Once you have Node and NPM installed, first create a directory for your application.
