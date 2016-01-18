@@ -24,6 +24,7 @@
 - [Writing Tests](Tests)
 - [Advanced Topics](Advanced)
   - [Launching](Advanced#launching)
+  - [Error handling](Advanced#error-handling)
 
 [Project Structure](Project Structure)
 
