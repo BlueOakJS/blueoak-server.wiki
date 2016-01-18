@@ -13,7 +13,11 @@
   - [Swagger](Handlers#swagger)
 - [Middleware](Middleware)
   - Included Middleware
-    - CORS
+    - [CORS](Middleware#cors)
+    - [CSRF](Middleware#csrf)
+    - [Body parser](Middleware#body-parser)
+    - [Session](Middleware#session)
+    - [Monitor](Middleware#monitor)
 - [Configuration](Configuration)
   - [SSL](Configuration#ssl)
   - [Clustering](Configuration#clustering)
