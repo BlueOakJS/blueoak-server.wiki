@@ -12,8 +12,8 @@
 - [Handlers](Handlers)
 - [Middleware](Middleware)
 - [Writing Tests](Tests)
-- [Advanced Topics)(Advanced)
-  - [Launching](Launching)
+- [Advanced Topics](Advanced)
+  - [Launching](Advanced#launching)
 
 [Project Structure](Project Structure)
 
