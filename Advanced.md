@@ -30,3 +30,38 @@ server.init({
 ...
 });
 ```
+
+## Error Handling
+
+### Middleware
+
+Express has a concept of error-handling middleware, which is a special form of middleware that uses 4-arguments instead of 3:
+
+```js
+app.use(function(err, req, res, next) {
+  ...
+});
+```
+
+#### Built-in Error Handler
+There's a built-in error handler, which upon getting an error will log the stack trace and respond with a 500.
+
+#### Custom Error Handler
+To create a custom error handler, first create a js file in the _middleware_ directory that registers the error handler.
+
+```js
+exports.init = function (app, logger) {
+    app.use(function (err, req, res, next) {
+        res.status(500);
+    }
+}
+```
+
+Express requires that error-handling middleware be registered last, after middleware and route handlers.  In order to register the middleware last, there's a special `middleware$` field in the config specifically for error handling middleware.
+
+```json
+"express": {
+    "middleware": ["csrf", "cors", "session", "body-parser"],
+    "middleware$": ["my-error-handler"]
+}
+```
