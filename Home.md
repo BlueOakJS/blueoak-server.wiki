@@ -12,6 +12,8 @@
   - [Express](Handlers#express)
   - [Swagger](Handlers#swagger)
 - [Middleware](Middleware)
+  - Included Middleware
+    - CORS
 - [Configuration](Configuration)
   - [SSL](Configuration#ssl)
   - [Clustering](Configuration#clustering)
