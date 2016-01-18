@@ -1,4 +1,4 @@
-# table of contents
+# Table of Contents
 
 - [introduction](#introduction)
 - [table of contents](#table-of-contents)
@@ -12,6 +12,8 @@
 - [Handlers](Handlers)
 - [Middleware](Middleware)
 - [Writing Tests](Tests)
+- [Advanced Topics)(Advanced)
+  - [Launching](Launching)
 
 [Project Structure](Project Structure)
 
