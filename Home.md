@@ -15,6 +15,7 @@
 - [Middleware](Middleware)
 - [Configuration](Configuration)
   - [SSL](Configuration#ssl)
+  - [Clustering](Configuration#clustering)
 - [Writing Tests](Tests)
 - [Advanced Topics](Advanced)
   - [Launching](Advanced#launching)
