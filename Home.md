@@ -28,7 +28,3 @@
   - [Error handling](Advanced#error-handling)
 
 [Project Structure](Project Structure)
-
-
-### Provided Services
-
