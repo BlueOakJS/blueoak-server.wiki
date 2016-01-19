@@ -68,7 +68,15 @@ Example to enable and configure both json and urlencoded parser.
   }
 }
 ```
+#### Express-Static
 
+Use express-static for serving static files.  Set the `www` field to the directory containing the files.  The directory is relative to the root application directory.
+
+```json
+ "express-static": {
+    "www": "assets"
+  }
+```
 #### Monitor
 Use the monitor middleware to enable counts and response time calculations on all express endpoints.
 It will convert the route to a namespace and record information about the request, including the request type and status code.
