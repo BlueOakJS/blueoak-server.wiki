@@ -367,7 +367,33 @@ The cache service provides a key-value store backed by either [node-cache](https
 
 The interface is the same regardless of which backing store is used.  It's therefore simple to switch between them simply by modifying config.
 
-## API
+### Configuration
+By default, the node-cache is used.  To change it to redis, first set the _type_ to _redis_ in the cache config.
+
+```json
+    "cache": {
+        "type": "redis"
+    }
+```
+
+Then create a _redis_ config block containing the host and port.
+
+```json
+    "redis": {
+        "host": "localhost",
+        "port": "6379"
+    }
+```
+
+If using node-cache, additional options can be specified in a node-cache config block.  See the [node-cache documentation](https://github.com/tcs-de/nodecache#options) for available options.
+
+```json
+    "node-cache": {
+        "stdTTL": 10
+    }
+```
+
+### API
 
 ### cache.set(key, val, [ttl], [callback)
 Put a value in the cache.
