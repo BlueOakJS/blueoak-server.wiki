@@ -26,15 +26,15 @@ Below is an example handler module that registers endpoints on the Express app.
 
 ## Swagger
 Swagger is a tool used to describe and document RESTful APIs.
-Within BlueOak Server, Swagger can be used to automatically configure Express routes so that it's not necessary to configure route paths within handler code.
+Within BlueOak Server, Swagger can be used to automatically configure Express routes so that it's not necessary to hard-code route paths within handler code.
 
 Additionally, Swagger can enable validation of request payloads and reduce the amount of code needed.
 
 ### Adding a Swagger document to your projects
-Swagger documents in JSON format can be placed in the _swagger_ directory within your project.
+Swagger documents in either JSON or YAML format should be placed in the _swagger_ directory within the project.
 
 ### Wiring up handlers
-When the Swagger doc is loaded, the server will automatically look for a file within the _handlers_ directory with the same base name as the Swagger doc.  E.g., if your projects contains _swagger/endpoints.json_, the server will look for a corresponding handler file in _handlers/endpoint.js_.
+When the Swagger doc is loaded, the server will look for a file within the _handlers_ directory with the same base name as the Swagger doc.  E.g., if your projects contains _swagger/endpoints.json_, the server will look for a corresponding handler file in _handlers/endpoint.js_.
 
 For each path defined in the Swagger doc, the server will look for an _operationId_.  The operationId determines the name of the function within the handler that handles requests to the given path.
 
