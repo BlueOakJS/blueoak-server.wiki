@@ -18,6 +18,7 @@
     - [Body parser](Middleware#body-parser)
     - [Session](Middleware#session)
     - [Monitor](Middleware#monitor)
+    - [express-static](Middleware#express-static)
 - [Configuration](Configuration)
   - [SSL](Configuration#ssl)
   - [Clustering](Configuration#clustering)
