@@ -27,6 +27,7 @@
 - [Advanced Topics](Advanced)
   - [Launching](Advanced#launching)
   - [Error handling](Advanced#error-handling)
+  - [Crash dumps](Advanced#crash-dumps)
 - [Project Structure](Project Structure)
 
 ## Overview
