@@ -65,3 +65,31 @@ Express requires that error-handling middleware be registered last, after middle
     "middleware$": ["my-error-handler"]
 }
 ```
+
+## Crash Dumps
+
+Crash dumps are a way of getting detailed logs from crashes without having to enable debug logs.  The problem with keeping debug log levels enabled is that it can produce too much log output.  Using the crash dump setting, you can get a limited amount of debug output only during a crash (`uncaughtException`).
+
+To enable, add the _crashDump_ block to your config.
+
+```json
+"crashDump": {
+  "enabled": true,
+  "length": 1000,
+  "type": "console"
+}
+```
+
+When a crash occurs, the last few lines (configurable through _length_) of logs will be written to stdout, along with additional environment details.
+
+```
+---------- Crash Report Tue Jan 19 2016 11:17:15 GMT-0500 (EST) ----------
+PID:          12948
+Uptime:       8.126s
+Heap used:    28274536
+Heap total:   60038496
+1453220228360 info: monitor - Monitoring is disabled.
+1453220228374 info: auth - Starting auth services
+1453220228381 info: express - App is listening on http://:::3000
+1453220228382 info: blueoak-server.js - Server started
+```
