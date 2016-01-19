@@ -71,7 +71,7 @@ By default it will look for the callback function in the default handler for the
 handler.function.  For example, using "foo.bar" would register the *bar* function from handlers/foo.js.
 
 ### File uploads
-TODO
+File uploads can be handled as form data.  See the [fileupload example](https://github.com/PointSource/blueoak-server/tree/master/examples/fileupload) for details.
 
 ### Validation Errors
 
