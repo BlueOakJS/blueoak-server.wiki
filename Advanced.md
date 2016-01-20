@@ -21,7 +21,7 @@ server.init(function(err) {
 });
 ```
 
-It's also possible to specify an alternate application directory by specifying the `appDir` option in `init`.
+It's also possible to specify an alternate application directory using the `appDir` option in `init`.
 
 ```js
 server.init({
