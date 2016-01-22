@@ -7,7 +7,7 @@ Nodemon is a good tool to use during development.  It will watch for file change
 
 ### Programatically
 
-Launch BlueOak server programatically by using `init`.  
+Launch BlueOak server programmatically by using `init`.  
 
 ```js
 var server = require('blueoak-server');
@@ -30,6 +30,19 @@ server.init({
 ...
 });
 ```
+
+### With npm start
+
+If installing modules globally isn't desired, you can install BlueOak Server locally, `npm install blueoak-server`, and add a start script to the package.json for launching the server.
+
+```json
+  "scripts": {
+    "start": "blueoak-server",
+    "test": "..."
+  }
+```
+
+Running `npm start` will then launch the server.
 
 ## Error Handling
 
