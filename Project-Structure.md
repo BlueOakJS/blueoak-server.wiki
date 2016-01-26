@@ -14,7 +14,7 @@ Here's an example of a typical directory structure.
 
 Here's what happens when you start the BlueOak server for this project:
 
-[[https://github.com/PointSource/blueoak-server/wiki/blob/master/images/startup-algorithm.png|alt= BleuOak server startup algorithm: from files to function]]
+[[images/startup-algorithm.png|alt= BleuOak server startup algorithm: from files to function]]
 
 (In text:
 
