@@ -1,7 +1,17 @@
-### Prerequisites
+## Contents
+
+- [Prerequisites](#prerequisites)
+- [Installing](#installing)
+- [Defining configuration](#defining-configuration)
+- [Creating a Handler](#creating-a-handler)
+- [Using Swagger](#using-swagger)
+
+## Prerequisites
+
 Node.js v4 or v5 is recommended.  Consider using a tool like [nvm](https://github.com/creationix/nvm) to install and manage Node installations.
 
-### Installing
+## Installing
+
 Once you have Node and NPM installed, first create a directory for your application.
 
 ```
@@ -30,7 +40,8 @@ A server is now running on port 3000.  However, since you haven't yet defined an
 
 Hit `Ctrl+C` at any time to stop the server.
 
-### Defining configuration
+## Defining configuration
+
 The first thing we want to do is create a config file.  From the config, we can control things like which port the app runs on, or which middleware to load.
 
 Let's create some config and change the port from the default of 3000 to 8080.
@@ -62,7 +73,8 @@ info: express - App is listening on http://:::8080
 info: blueoak-server.js - Server started
 ```
 
-### Creating a Handler
+## Creating a Handler
+
 Handlers are used to create REST endpoints for the application.  While we encourage the use of Swagger to define endpoints, it is possible to create endpoints in a typical Express fashion.
 
 First create a `handlers` directory and a handler file.
@@ -90,3 +102,74 @@ The `init` module that your handler exports tells the server to run the code at 
 
 You also didn't have to call `app.listen`.  BlueOak starts listening for you.  And instead of having to hardcode a port value into your code, it's configured through the config file you created earlier.
 
+## Using Swagger
+
+The [Swagger example](https://github.com/BlueOakJS/blueoak-server/tree/master/examples/swagger) provides an two sample specs. One is the classic pet store example, as-is, and the other is the Uber sample broken into several files.
+
+The Uber example shows a patern of work that we've found to make iterative development of Swagger specs efficient. Instead of having the entire spec in one file, multiple files are used, referenced by relative paths, and consolidated into a single spec by BlueOak server.
+
+The files and directory structure model that of the Swagger spec being defined, so that the outline of the document is readily available from your editor's tree view.
+
+Here is an example tree structure:
+
+```
+├── swagger/
+│   ├── my-spec_v1.yaml <-- top-level spec definition
+|   ├── v1-assets/      <-- versioning directory in preparation for future APIs
+│   │   ├── definitions/
+│   │   │   ├── Error.yaml
+│   │   │   ├── Person.yaml
+│   │   │   ├── Place.yaml
+│   │   │   ├── Thing.yaml
+│   │   ├── parameters/
+│   │   │   ├── PathId.yaml
+│   │   │   ├── QueryName.yaml
+│   │   ├── paths/
+│   │   │   ├── People.yaml
+│   │   │   ├── People.id.yaml
+│   │   │   ├── Places.yaml
+│   │   │   ├── Places.id.yaml
+│   │   │   ├── Things.yaml
+│   │   │   ├── Things.id.yaml
+│   │   ├── responses/
+│   │   │   ├── BadRequest.yaml
+│   │   │   ├── Created.yaml
+│   │   │   ├── NotFound.yaml
+│   │   │   ├── Success.yaml
+│   │   │   ├── Unauthorized.yaml
+│   │   │   ├── ValidationError.yaml
+│   │   ├── SecurityDefinitions.yaml
+│   │   ├── Tags.yaml
+```
+
+### Trying The Swagger Example
+
+If you want to try the Swagger example and having Swagger UI render your API as you go, do the following (on OSX with `nodemon` installed globally):
+
+```bash
+# clone BlueOakJS/blueoak-server
+git clone https://github.com/BlueOakJS/blueoak-server.git --depth 1
+
+# clone swagger-api/swagger-ui
+git clone https://github.com/swagger-api/swagger-ui.git --depth 1
+
+# open Swagger UI in your browser ... we'll come back to that later
+open swagger-ui/dist/index.html
+
+# install the blueoak-server dependencies
+cd blueoak-server && npm i
+
+# start the Swagger Example using nodemon (`npm i -g nodemon` if you don't already have it)
+cd examples/swagger && nodemon
+```
+
+You'll even notice in the output from BlueOak server startup, that there's no implementation for the `/api/v1` routes in the sample. This is really handy when you're iterating on API with stakeholders and aren't ready to implement yet.
+
+[[images/swagger-sample-startup.png|alt= BlueOak server startup of the Swagger Example]]
+
+Now, you can view the Uber sample by returning to the browser window with Swagger UI and setting the spec URL to `http://localhost:3000/swagger/uber-v1`.
+
+ [[images/my-spec-in-swagger-ui.png|alt= Swagger UI can be used to see a rendering of the spec you're building]]
+ 
+ Since we've started the example using `nodemon`, as you iterate on the specs, BlueOak server restarts every time you save them. To update your view of them in Swagger UI, simply hit <enter> in the spec URL box.
+  
