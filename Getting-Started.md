@@ -1,23 +1,25 @@
 ## Contents
 
 - [Prerequisites](#prerequisites)
-- [Installing](#installing)
-- [Defining configuration](#defining-configuration)
+- [Quick Start (with a project)](#quick-start-with-a-project)
+- [Manual Setup (with global install)](#manual-setup-with-global-install)
+  - [Creating a project from scratch](#creating-a-project-from-scratch)
+  - [Defining configuration](#defining-configuration)
 - [Creating a Handler](#creating-a-handler)
 - [Using Swagger](#using-swagger)
+  - [Trying The Swagger Example](#trying-the-swagger-example)
 
 ## Prerequisites
 
 Node.js v4 or v5 is recommended.  Consider using a tool like [nvm](https://github.com/creationix/nvm) to install and manage Node installations.
 
-## Installing
+## Quick Start (with a project)
 
-Once you have Node and NPM installed, first create a directory for your application.
+To get the basic structure of a project in place, you can use the [template](https://github.com/BlueOakJS/blueoak-server-template) (follow the instructions in it's README).
 
-```
-$ mkdir myapp
-$ cd myapp
-```
+With that done, you can jump ahead to [Creating a Handler](#creating-a-handler).
+
+## Manual Setup (with global install)
 
 The easiest way to get started with BlueOak Server is to install it globally through NPM.
 
@@ -40,7 +42,18 @@ A server is now running on port 3000.  However, since you haven't yet defined an
 
 Hit `Ctrl+C` at any time to stop the server.
 
-## Defining configuration
+### Creating a project from scratch
+
+With `blueoak-server` installed globally, create a directory to host your app:
+
+```
+$ mkdir myapp
+$ cd myapp
+```
+
+Following the remaining steps of this guide will get you to build out a project structure in this new directory.
+
+### Defining configuration
 
 The first thing we want to do is create a config file.  From the config, we can control things like which port the app runs on, or which middleware to load.
 
