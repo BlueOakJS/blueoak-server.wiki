@@ -38,6 +38,33 @@ When the Swagger doc is loaded, the server will look for a file within the _hand
 
 For each path defined in the Swagger doc, the server will look for an _operationId_.  The operationId determines the name of the function within the handler that handles requests to the given path.
 
+### Serving the Swagger Spec
+By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
+
+#### Disabling
+To disable serving of spec files, set `serve' to false in the swagger config, e.g.
+
+```json
+  "swagger": {
+    "serve": false,
+  }
+```
+
+#### Changing the swagger context root
+The default context root for serving swagger specs is _/swagger_, but this can be changed through the `context` setting in the swagger config.
+
+#### Changing the host name
+Since the swagger specs are most often used during development, the _host_ field in the spec is automatically changed to localhost:<port>.  This makes it easier to test the API in a local swagger ui.  This behavior can be changed through the `useLocalhost` setting in the swagger config.  When set to _false_, the host value from the spec will remain unchanged.
+
+#### Example Swagger Config
+```json
+  "swagger": {
+    "context": "/specs",
+    "serve": true,
+    "useLocalhost": false
+  },
+```
+
 ### Extensions
 
 #### x-handler
