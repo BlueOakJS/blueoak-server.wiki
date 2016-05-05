@@ -185,4 +185,20 @@ Now, you can view the Uber sample by returning to the browser window with Swagge
  [[images/my-spec-in-swagger-ui.png|alt= Swagger UI can be used to see a rendering of the spec you're building]]
  
  Since we've started the example using `nodemon`, as you iterate on the specs, BlueOak server restarts every time you save them. To update your view of them in Swagger UI, simply hit <enter> in the spec URL box.
+
+#### View & use your Swagger API from the terminal
+
+Similar to Swagger-UI, you can also view/use your API from the command line.
+
+```bash
+# install swagger-commander globally
+sudo npm install -g swagger-commander
+
+# point swagger-commander to the API
+swagger-commander set-swagger-url http://localhost:3000/swagger/uber-v1
+
+# example command to view/use API
+swagger-commander User get_history --help
+```
+<img src="https://raw.githubusercontent.com/wiki/BlueOakJS/blueoak-server/images/swagger-commander.png" height=420 width=632 alt="Swagger Commander example">
   
