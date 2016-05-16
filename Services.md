@@ -136,7 +136,7 @@ exports.init = function(config) {
 
 ### Securing Config Files
 The config can contain encrypted strings.  If an encrypted string is found in the value of an array or object,
-the server will prompt for a password during startup.
+the server will prompt for a passphrase during startup.
 
 The format for encrypted values is `{cipher}value=`, e.g. `{aes-256-cbc}cf3d490f602b718d5694e2ca1a231d08=`
 
@@ -152,8 +152,10 @@ A tool is provided, blueoak-server/bin/encrypt.js, for encrypting values.
 
 Usage is `encrypt.js -c <cipher> <key> <data>`.  The default cipher is aes-256-cbc.
 
+**IMPORTANT**: To protect against brute force attacks, the key needs to be reasonably long. Even so, we don't recommend checking encrypted values into a public repo.
+
 #### Bypassing the password prompt
-The key can either be specified as an environment variable, `decryptionKey`, or included in the security section of the config file.
+The key/passphrase can either be specified as an environment variable, `decryptionKey`, or included in the security section of the config file.
 **Storing the key in the config isn't secure and is only suggested for avoiding sensitive data in plain text**.
 
 ```json
