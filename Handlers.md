@@ -1,4 +1,4 @@
-Handlers are a special type of service used for implementing Express routes.  They're are automatically loaded from the *handlers* directory of the application during server startup.
+Handlers are a special type of service used for implementing Express routes.  They are automatically loaded from the *handlers* directory of the application during server startup.
 
 Handlers can either use the Express app directory in order to set up routes, or they can be configured through Swagger.
 
