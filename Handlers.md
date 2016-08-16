@@ -38,6 +38,36 @@ When the Swagger doc is loaded, the server will look for a file within the _hand
 
 For each path defined in the Swagger doc, the server will look for an _operationId_.  The operationId determines the name of the function within the handler that handles requests to the given path.
 
+### Swagger Model validation
+
+BlueOak Server will validate incoming requests against Swagger endpoints and respond with `422` and a body providing details of the validation error(s) to the client, e.g.:
+```json
+{
+  "message": "Error validating request body",
+  "status": 422,
+  "type": "ValidationError",
+  "validation_errors": [
+    {
+      "message": "Missing required property: id"
+    }
+  ]
+}
+```
+
+It can also be configured to validate the responses you send. (This is very valuable during development and testing, but probably something you'd never want to have on in production.)
+
+Turn on the response model validation feature by setting the `swagger.validateResponseModels` property in your config to either `"warn"` or `"error"`. (If unset, or set to anything else, response model validation will be off.)
+
+* if set to `"warn"`, the response model is validated **after** sending the request and any errors printed using `logger.warn`
+* if set to `"error"`, the response model is validated **before** sending the request, any validation problems are included in the response body's `_response_validation_errors` property as well as being printed using `logger.error`
+
+example config:
+```json
+  "swagger": {
+    "validateResponseModels": "warn"
+  }
+```
+
 ### Serving the Swagger Spec
 By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
 
