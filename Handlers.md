@@ -56,10 +56,11 @@ BlueOak Server will validate incoming requests against Swagger endpoints and res
 
 It can also be configured to validate the responses you send. (This is very valuable during development and testing, but probably something you'd never want to have on in production.)
 
-Turn on the response model validation feature by setting the `swagger.validateResponseModels` property in your config to either `"warn"` or `"error"`. (If unset, or set to anything else, response model validation will be off.)
+Turn on the response model validation feature by setting the `swagger.validateResponseModels` property in your config to either `"warn"`, `"error"` or `"fail"`. (If unset, or set to anything else, response model validation will be off.)
 
 * if set to `"warn"`, the response model is validated **after** sending the request and any errors printed using `logger.warn`
 * if set to `"error"`, the response model is validated **before** sending the request, any validation problems are included in the response body's `_response_validation_errors` property as well as being printed using `logger.error`
+* (coming soon) if set to `"fail"`, the response model is validated **before** sending the request. If there are errors, a 522 response code is sent and the validation errors are attached separate from the original response body. 
 
 example config:
 ```json
