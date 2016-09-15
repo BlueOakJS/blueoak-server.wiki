@@ -54,13 +54,33 @@ BlueOak Server will validate incoming requests against Swagger endpoints and res
 }
 ```
 
+### Polymorphic Validation
+
+The Swagger spec [supports inheritance/polymorphism using the discriminator property](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md#composition-and-inheritance-polymorphism).
+
+If the discriminator property is used, BlueOak Server will validate against the actual provided model. For example if the response requires model 'Animal', and the provided model is 'Cat' (a subtype of 'Animal'), then it will validate against the 'Cat' model.
+
+#### Disabling
+
+You can disable polymorphic validation (usually you wouldn't want to do this) in your config, e.g.:
+```json
+  "swagger": {
+    "polymorphicValidation": false
+  }
+```
+
+### Response Model Validation
+
 It can also be configured to validate the responses you send. (This is very valuable during development and testing, but probably something you'd never want to have on in production.)
 
 Turn on the response model validation feature by setting the `swagger.validateResponseModels` property in your config to either `"warn"`, `"error"` or `"fail"`. (If unset, or set to anything else, response model validation will be off.)
 
-* if set to `"warn"`, the response model is validated **after** sending the request and any errors printed using `logger.warn`
-* if set to `"error"`, the response model is validated **before** sending the request, any validation problems are included in the response body's `_response_validation_errors` property as well as being printed using `logger.error`
-* if set to `"fail"`, the response model is validated **before** sending the request. If there are errors, a 522 response code is sent and the validation errors are attached separate from the original response body. 
+* if set to `"warn"`, any validation problems are printed using `logger.warn`
+* if set to `"error"`, any validation problems are included in a `_response_validation_errors` property added to the response body, as well as printed using `logger.error`
+* if set to `"fail"`, any validation problems cause a completely different response:
+  * the failing response body is returned in the the `invalidResponse.body` parameter
+  * the status code of the response is changed to `522`
+  * (see the [related test case](https://github.com/BlueOakJS/blueoak-server/blob/bd13e4a49d2fe66076b5ec8677495c986b2d0990/test/integration/testSwagger.js#L296) for an example response)
 
 example config:
 ```json
@@ -68,10 +88,6 @@ example config:
     "validateResponseModels": "warn"
   }
 ```
-###Polymorphic Validation
-[The Swagger spec provides support for inheritance/polymorphism using the discriminator property](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md#composition-and-inheritance-polymorphism)
-
-If the discriminator property is used, BlueOak Server will validate against the actual provided model. For example if the response requires model 'Animal', and the provided model is 'Cat' (of super type 'Animal'), then it will validate against the 'Cat' model. 
 
 ### Serving the Swagger Spec
 By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
