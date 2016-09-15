@@ -68,6 +68,10 @@ example config:
     "validateResponseModels": "warn"
   }
 ```
+###Polymorphic Validation
+[The Swagger spec provides support for inheritance/polymorphism using the discriminator property](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md#composition-and-inheritance-polymorphism)
+
+If the discriminator property is used, BlueOak Server will validate against the actual provided model. For example if the response requires model 'Animal', and the provided model is 'Cat' (of super type 'Animal'), then it will validate against the 'Cat' model. 
 
 ### Serving the Swagger Spec
 By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
