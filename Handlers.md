@@ -60,7 +60,7 @@ Turn on the response model validation feature by setting the `swagger.validateRe
 
 * if set to `"warn"`, the response model is validated **after** sending the request and any errors printed using `logger.warn`
 * if set to `"error"`, the response model is validated **before** sending the request, any validation problems are included in the response body's `_response_validation_errors` property as well as being printed using `logger.error`
-* (coming soon) if set to `"fail"`, the response model is validated **before** sending the request. If there are errors, a 522 response code is sent and the validation errors are attached separate from the original response body. 
+* if set to `"fail"`, the response model is validated **before** sending the request. If there are errors, a 522 response code is sent and the validation errors are attached separate from the original response body. 
 
 example config:
 ```json
