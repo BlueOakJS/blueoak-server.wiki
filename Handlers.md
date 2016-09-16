@@ -65,9 +65,18 @@ If the discriminator property is used, BlueOak Server will validate against the 
 You can disable polymorphic validation (usually you wouldn't want to do this) in your config, e.g.:
 ```json
   "swagger": {
-    "polymorphicValidation": false
+    "polymorphicValidation": "off"
   }
 ```
+
+Alternately, you can set it to only print warnings in the console, e.g.:
+```json
+  "swagger": {
+    "polymorphicValidation": "warn"
+  }
+```
+
+(This is meant to help teams migrating from BOS < 2.4.0 that had made use of the `discriminator` property before the instance would be validated against the specific match sub-model.)
 
 ### Response Model Validation
 
