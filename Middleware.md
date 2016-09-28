@@ -1,10 +1,11 @@
 Middleware services are special services specifically for express middleware.
 Rather than being loaded at server startup based on dependencies,
-middleware is explicitly loaded by the middleware service based on the order the middleware is listed in *middleware* property of the config.
+middleware is explicitly loaded by the middleware service based on the order the middleware is listed in the `middleware` property of the config. 'Post handler' middleware that is loaded after all other middleware (including express handlers) can be specified in the `middleware$` property of the config. 
 
 ```json
 "express": {
-  "middleware": ["csrf", "cors", "session"]
+  "middleware": ["csrf", "cors", "session"],
+  "middleware$": ["errors"]
  }
 ```
 
