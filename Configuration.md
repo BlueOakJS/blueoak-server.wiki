@@ -1,3 +1,5 @@
+###All config is loaded through the [config service](Services#config)
+
 ## SSL
 SSL can be enabled through the *ssl* property of the express service configuration.
 
@@ -40,6 +42,3 @@ If *maxWorkers* is negative, the number of workers will be set to the number of 
 
 ##Session
 [Session config](Middleware#session)
-
-###All config is loaded through the [config service](Services#config)
-
