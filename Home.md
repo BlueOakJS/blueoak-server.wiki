@@ -29,7 +29,7 @@ One of the key advantages of using BlueOak server when creating a custom API, is
     - [express-static](Middleware#express-static)
 - [Configuration](Configuration)
   - [SSL](Configuration#ssl)
-  - [Middleware](Configuration#middle-ware)
+  - [Middleware](Configuration#middleware)
   - [Clustering](Configuration#clustering)
   - [Swagger](Configuration#swagger)
   - [Logger](Configuration#logger)
