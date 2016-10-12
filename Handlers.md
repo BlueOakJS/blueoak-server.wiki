@@ -112,7 +112,7 @@ The purpose of the swagger ref compiler is allow you write all your models (the 
 Sample config (in `config/default.json`, for example):
 ```json
 "swagger": {
-  "refCompiler": {
+  "refCompilation": {
     "petstore": {
       "baseSpecFile": "petstore.json",
       "refDirs": [
