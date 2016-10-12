@@ -99,3 +99,12 @@ app.get('/hello', monitor.express('myPrefix'), function(req, res) {
   ...
 }
 ```
+
+###Multer
+If you use multipart/form-data for file uploads, you will need to set up a multer config to tell BOS how to handle that. The config options can be found here: https://www.npmjs.com/package/multer#multeropts. Example config:
+```json
+"multer": {
+    "storage": "multerMemoryStorage" 
+  }
+```
+The 'multerMemoryStorage' option inits multer with multer.memoryStorage()
