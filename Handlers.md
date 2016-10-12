@@ -101,6 +101,33 @@ example config:
 ### Serving the Swagger Spec
 By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
 
+###Swagger Ref Compiler
+
+The purpose of the swagger ref compiler is allow you to externalize all of your definitions, parameters and responses and pull them into the base swagger spec automatically on server init. To configure:
+* Set "refCompilation": "on" in the swagger config.
+* For each swagger api that you are serving, specify the name of the base spec file and the corresponding reference directories. Each reference directory can contain /definitions, /parameters and /responses directories.
+
+Config:
+```json
+"swagger": {
+    "refCompilation": "off"
+  }
+"refCompiler": {
+    "petstore": {
+      "baseSpecFile": "petstore.json",
+      "refDirs": [
+        "v1-assets"
+      ]
+    },
+    "api-v1": {
+      "baseSpecFile": "api-v1.yaml",
+      "refDirs": [
+        "public"
+      ]
+    }
+  }
+```
+
 #### Disabling
 To disable serving of spec files, set `serve' to false in the swagger config, e.g.
 
