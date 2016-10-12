@@ -98,24 +98,25 @@ example config:
   }
 ```
 
-### Serving the Swagger Spec
-By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
+### Swagger Ref Compiler
 
-###Swagger Ref Compiler
+> **N.B.** this feature is under development but (partially) documented here so that a warning message can reference this link. See [PR #71](https://github.com/BlueOakJS/blueoak-server/pull/71) for more details.
 
-The purpose of the swagger ref compiler is allow you to externalize all of your definitions, parameters and responses and pull them into the base swagger spec automatically on server init. To configure:
+The purpose of the swagger ref compiler is allow you write all your models (the `definitions`, `parameters`, and `responses` sections of the swagger spec), as individual files, and have them included into your specification without having to manage all the `$ref` statements yourself.
+
+#### Configuration
+
 * Set "refCompilation": "on" in the swagger config.
-* For each swagger api that you are serving, specify the name of the base spec file and the corresponding reference directories. Each reference directory can contain /definitions, /parameters and /responses directories.
+* For each swagger api that you are serving, specify the name of the base spec file and the corresponding reference directories. Each reference directory can contain `/definitions`, `/parameters`, and `/responses` directories.
 
-Config:
+Sample config (in `config/default.json`, for example):
 ```json
 "swagger": {
-    "refCompilation": "off"
-  }
-"refCompiler": {
+  "refCompiler": {
     "petstore": {
       "baseSpecFile": "petstore.json",
       "refDirs": [
+        "public",
         "v1-assets"
       ]
     },
@@ -126,7 +127,11 @@ Config:
       ]
     }
   }
+}
 ```
+
+### Serving the Swagger Spec
+By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
 
 #### Disabling
 To disable serving of spec files, set `serve' to false in the swagger config, e.g.
