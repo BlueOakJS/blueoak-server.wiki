@@ -106,13 +106,13 @@ The purpose of the swagger ref compiler is allow you write all your models (the 
 
 #### Configuration
 
-* Set "refCompilation": "on" in the swagger config.
-* For each swagger api that you are serving, specify the name of the base spec file and the corresponding reference directories. Each reference directory can contain `/definitions`, `/parameters`, and `/responses` directories.
+* Include "refCompiler" configuration in the `swagger` config stanza
+* For each swagger API that you are serving, specify the name of the base spec file and the corresponding reference directories. Each reference directory can contain `/definitions`, `/parameters`, and `/responses` directories.
 
 Sample config (in `config/default.json`, for example):
 ```json
 "swagger": {
-  "refCompilation": {
+  "refCompiler": {
     "petstore": {
       "baseSpecFile": "petstore.json",
       "refDirs": [
