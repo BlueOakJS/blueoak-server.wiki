@@ -100,8 +100,6 @@ example config:
 
 ### Swagger Ref Compiler
 
-> **N.B.** this feature is under development but (partially) documented here so that a warning message can reference this link. See [PR #71](https://github.com/BlueOakJS/blueoak-server/pull/71) for more details.
-
 The purpose of the swagger ref compiler is allow you write all your models (the `definitions`, `parameters`, and `responses` sections of the swagger spec), as individual files, and have them included into your specification without having to manage all the `$ref` statements yourself.
 
 #### Configuration
@@ -129,6 +127,45 @@ Sample config (in `config/default.json`, for example):
   }
 }
 ```
+
+Related directory structure for that sample config:
+```
+config/
+handlers/
+index.js
+middleware/
+nodemon.json
+swagger/
+  api-v1.yaml
+  petstore.json
+  public/
+    definitions/
+      Activities.yaml
+      Activity.yaml
+      FoodProduct.yaml
+      Label.yaml
+      PriceEstimate.yaml
+      Product.yaml
+      Profile.yaml
+      ToyLabel.yaml
+      ToyProduct.yaml
+    parameters/
+      QueryName.yaml
+    responses/
+      ProductSearchResults.yaml
+    paths.yaml
+  v1-assets/
+    definitions/
+      Error.yaml
+    parameters/
+      PathId.yaml
+    responses/
+      NotFound.yaml
+      Unauthorized.yaml
+test/
+```
+
+Also, take a look at the [Swagger example](https://github.com/BlueOakJS/blueoak-server/tree/master/examples/swagger).
 
 ### Serving the Swagger Spec
 By default the swagger specs are served up through <host>:<port>/swagger/<filename>. There's no extension on the filename, meaning that if you have a petstore.json or a petstore.yaml, the file will be served through <host>:<port>/swagger/petstore.  By serving the spec, it's possible to import it into a tool like swagger ui and easily make calls to swagger endpoints.
