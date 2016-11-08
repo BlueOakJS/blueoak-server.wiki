@@ -106,6 +106,7 @@ The purpose of the swagger ref compiler is allow you write all your models (the 
 
 * Include "refCompiler" configuration in the `swagger` config stanza
 * For each swagger API that you are serving, specify the name of the base spec file and the corresponding reference directories. Each reference directory can contain `/definitions`, `/parameters`, and `/responses` directories.
+* For .yaml specs, ref compiler looks for the comment `### ref-compiler: BEGIN` when deciding where to overwrite the existing spec. Make sure to add this comment the first time ref compiler runs if you have have any existing definitions, parameters or responses that you want overwritten. 
 
 Sample config (in `config/default.json`, for example):
 ```json
