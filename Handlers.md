@@ -54,6 +54,16 @@ BlueOak Server will validate incoming requests against Swagger endpoints and res
 }
 ```
 
+In addition to the request body, BlueOak Server will all check for any missing or invalid header, form, path, or query parameters.
+
+By default it validates all aspects the request before issuing a validation error response. If, however, you want it to stop after the first validation error, set `rejectRequestAfterFirstValidationError` in the `swagger` stanza of your config, e.g.:
+
+```json
+  "swagger": {
+    "rejectRequestAfterFirstValidationError": true
+  }
+```
+
 ### Polymorphic Validation
 
 The Swagger spec [supports inheritance/polymorphism using the discriminator property](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md#composition-and-inheritance-polymorphism).
