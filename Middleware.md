@@ -18,6 +18,13 @@ exports.init = function(app, callback) {
    app.use(...);
 ```
 
+### External Middleware Services
+
+BlueOak Server can also load middleware from `node_modules`. External middleware is included in the config by its `name` from its `package.json` file.
+
+[`bos-passport`](https://github.com/BlueOakJS/bos-passport) is an example of a BlueOak Server middleware node module.
+
+
 ### Built-in Middleware Services
 
 #### CORS
