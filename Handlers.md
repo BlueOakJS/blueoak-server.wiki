@@ -207,21 +207,29 @@ Since the swagger specs are most often used during development, the _host_ field
 
 ### Extensions
 
-#### x-handler
+NOTE: As of version 2.8.0 the BlueOak Server recommends the use of "x-bos-" prefixed extensions. The previous "x-" prefixed extensions still work, but new code should use "x-bos-handler" and "x-bos-middleware".
+
+#### x-bos-handler
+
 This is a path-level custom field that can be used to change the handler file that defines the callback functions.
 
-Normally the callback function will be loaded from a handler file with the same name as the swagger document, e.g. petstore.json will look for functions in the handlers/petstore.js.  If you wish to load a function from a different handler file, specify the name of the handler in "x-handler"
+Normally the callback function will be loaded from a handler file with the same name as the swagger document, e.g. petstore.json will look for functions in the handlers/petstore.js.  If you wish to load a function from a different handler file, specify the name of the handler in "x-bos-handler"
 
 ```js
   "paths": {
     "/pets/{id}": {
-      "x-handler": "foo", //use callbacks from handlers/foo.js
+      "x-bos-handler": "foo", //use callbacks from handlers/foo.js
        ...
     }
   }
 ```
 
-#### x-middleware
+#### x-handler
+
+Deprecated as of v2.8.0. See the [x-bos-handler](#x-bos-handler) above.
+
+#### x-bos-middleware
+
 Use to add additional middleware callbacks to a swagger-defined endpoint.  These are registered after any authentication callback and before the main handler callback.
 
 This is a method-specific field.  It can either be a single string, or an array of strings in case more than one callback is needed.
@@ -230,12 +238,16 @@ This is a method-specific field.  It can either be a single string, or an array 
   "paths": {
     "/pets": {
       "get": {
-        "x-middleware": ["callback1", "callback2"]
+        "x-bos-middleware": ["callback1", "callback2"]
         ...
 ```
 
 By default it will look for the callback function in the default handler for the given endpoint.  If, however, you wish to load a callback from a different handler, specify the callbacks using the form
 handler.function.  For example, using "foo.bar" would register the *bar* function from handlers/foo.js.
+
+#### x-middleware
+
+Deprecated as of v2.8.0. See the [x-bos-middleware](#x-bos-middleware) above.
 
 ### File uploads
 File uploads can be handled as form data.  See the [fileupload example](https://github.com/PointSource/blueoak-server/tree/master/examples/fileupload) for details.
