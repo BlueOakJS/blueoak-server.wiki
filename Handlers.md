@@ -51,7 +51,7 @@ BlueOak Server will validate incoming requests against Swagger endpoints and res
   },
   'validation_errors': [
     {
-      'field': 'id',
+      'field': '/id',
       'message': 'Missing required property: id',
       'schemaPath': '/required/0',
       'in': 'body'
