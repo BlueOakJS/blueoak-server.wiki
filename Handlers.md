@@ -43,12 +43,18 @@ For each path defined in the Swagger doc, the server will look for an _operation
 BlueOak Server will validate incoming requests against Swagger endpoints and respond with `422` and a body providing details of the validation error(s) to the client, e.g.:
 ```json
 {
-  "message": "Error validating request body",
-  "status": 422,
-  "type": "ValidationError",
-  "validation_errors": [
+  'message': 'Error validating request body',
+  'status': 422,
+  'type': 'ValidationError',
+  'source': {
+    'type': 'body'
+  },
+  'validation_errors': [
     {
-      "message": "Missing required property: id"
+      'field': 'id',
+      'message': 'Missing required property: id',
+      'schemaPath': '/required/0',
+      'in': 'body'
     }
   ]
 }
