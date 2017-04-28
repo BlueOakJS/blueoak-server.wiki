@@ -51,13 +51,51 @@ BlueOak Server will validate incoming requests against Swagger endpoints and res
   },
   "validation_errors": [
     {
-      "field": "/id",
       "message": "Missing required property: id",
       "schemaPath": "/required/0",
+      "code": 302,
+      "field": "/id",
       "in": "body"
     }
   ]
 }
+```
+
+Another example:
+```json
+    {
+        "message": "Multiple validation errors for this request",
+        "status": 422,
+        "type": "ValidationError",
+        "source":
+        {
+            "type": "request"
+        },
+        "validation_errors":
+        [
+            {
+                "message": "Missing effectiveDate query parameter",
+                "schemaPath": "",
+                "code": 10404,
+                "field": "effectiveDate",
+                "in": "query"
+            },
+            {
+                "message": "Invalid type: number (expected string)",
+                "schemaPath": "/properties/zip/type",
+                "code": 0,
+                "field": "/zip",
+                "in": "body"
+            },
+            {
+                "message": "Missing required property: longitude",
+                "schemaPath": "/properties/location/required/1",
+                "code": 302,
+                "field": "/location/longitude",
+                "in": "body"
+            }
+        ]
+    }
 ```
 
 In addition to the request body, BlueOak Server will all check for any missing or invalid header, form, path, or query parameters.
