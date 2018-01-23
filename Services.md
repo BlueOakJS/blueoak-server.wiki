@@ -415,3 +415,44 @@ cache.get('my.key', function(err, value) {
   ...
 });
 ```
+
+### Swagger
+
+The `swagger` service exposes info related to the Swagger (OpenAPI) that may be useful to application developers.
+
+A really useful function for exposing the loaded specifications for other uses, say for serving documentation, is the `getPrettySpecs()`. A good example of this is the [`bos-openapi-doc-server`](https://github.com/seanpk/bos-openapi-doc-server). If you want to use the dereferenced version of the specs, those that have all `$ref`s inlined, use `getSimpleSpecs()`. You can get the names of the processed specs using `getSpecNames()`.
+
+Other informational functions include, those that tell you about the config:
+* `getResponseModelValidationLevel()`
+* `isPolymorphicValidationEnabled()`
+
+You can also add a validation format, for strings or numbers, using `addFormat(format, validationFunction)`. See [`tv4.addFormat`](https://github.com/geraintluff/tv4#addformatformat-validationfunction) for more details.
+
+The most powerful function in the `swagger` service is `validateObject(config, model, object)`. This gives application developers access to the same validation algorithm that runs for request and response bodies.
+
+#### `validateObject`
+
+```javascript
+/**
+ * Validate an arbitrary object against a model definition in a given specification
+ * 
+ * @param {Object|String} config - configuration for this validation,
+ *          or, simply, the name of the spec to use with the default config
+ * @param {String|Object} config.spec - the name of the specification in which the model is defined
+ *          or the specification model definition object to use for validation
+ * @param {Boolean} [config.banUnknownProperties=false] - whether to fail validation when there are undefined properties
+ * @param {Boolean} [config.failFast=false] - whether to stop validation when the first error is found
+ * @param {Boolean} [config.skipPolymorphicChecks=false] - whether to disable polymorphic checks
+ * @param {String|Object} model - the name of the model, in the given spec, to validate against
+ *          or the actual model to use
+ * @param {Object} object - the object to be validated
+ * 
+ * @returns {Object} an object containing the validation result:
+ *          .valid is a boolean indicated whether the object validated against the model;
+ *          .errors is an array of tv4 validation errors for particular fields;
+ *          .polymorphicValidationErrors is an array of tv4 validation errors that only
+ *              show with polymorphic validation;
+ * 
+ * @throws {Error} when the spec or model cannot be found
+ */
+```
