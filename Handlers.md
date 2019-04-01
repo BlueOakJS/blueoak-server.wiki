@@ -144,6 +144,7 @@ Turn on the response model validation feature by setting the `swagger.validateRe
   * the failing response body is returned in the the `invalidResponse.body` parameter
   * the status code of the response is changed to `522`
   * (see the [related test case](https://github.com/BlueOakJS/blueoak-server/blob/bd13e4a49d2fe66076b5ec8677495c986b2d0990/test/integration/testSwagger.js#L296) for an example response)
+* if response validation is enabled in any mode, the validated body is attached to the Express response object in a field named `sentBody` for use by handlers and/or middleware that are configured to execute after the response is sent
 
 example config:
 ```json
